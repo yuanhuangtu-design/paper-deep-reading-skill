@@ -1,0 +1,7 @@
+interface:
+  display_name: "四维文献精读"
+  short_description: "结论先行，逐图建立四维证据链，并提供术语、技术和统计学习卡"
+  default_prompt: "使用 $paper-deep-reading 精读这篇论文，先讲核心结论，再按四维、图表与证据链展开。"
+
+policy:
+  allow_implicit_invocation: true
