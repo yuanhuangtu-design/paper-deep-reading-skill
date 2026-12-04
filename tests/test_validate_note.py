@@ -139,6 +139,29 @@ class NoteChecks(unittest.TestCase):
         self.assertEqual(bad.returncode, 1, bad.stdout + bad.stderr)
         self.assertFalse(json.loads(bad.stdout)["valid"])
 
+    def test_long_note_and_figure_paths_remain_readable(self):
+        # Keep the cleanup root extended on Windows, but pass a normal user path.
+        with tempfile.TemporaryDirectory(dir=str(MODULE.filesystem_path(Path(tempfile.gettempdir())))) as directory:
+            nested = Path(directory)
+            for number in range(5):
+                nested /= f"long-paper-directory-{number}-" + "x" * 38
+            folder = nested / "合成示例"
+            folder.mkdir(parents=True)
+            note = folder / "精读—合成示例.md"
+            asset = folder / "assets/deep-figures/图 1.png"
+            asset.parent.mkdir(parents=True)
+            asset.write_bytes(b"synthetic-path-fixture")
+            note.write_text(NOTE + '![图](<assets/deep-figures/图 1.png>)', encoding="utf-8")
+            normal = str(note)
+            if normal.startswith("\\\\?\\UNC\\"):
+                normal = "\\\\" + normal[8:]
+            elif normal.startswith("\\\\?\\"):
+                normal = normal[4:]
+            self.assertGreater(len(normal), 260)
+            self.assertTrue(MODULE.validate_note(Path(normal), True)["valid"])
+            asset.unlink()
+            self.assertFalse(MODULE.validate_note(Path(normal), True)["valid"])
+
 
 if __name__ == "__main__":
     unittest.main()

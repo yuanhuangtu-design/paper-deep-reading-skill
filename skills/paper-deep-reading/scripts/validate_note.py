@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import re
 from pathlib import Path, PureWindowsPath
 from urllib.parse import unquote
@@ -81,13 +82,24 @@ def expected_storage(title: str) -> str:
     return name
 
 
+def filesystem_path(path: Path) -> Path:
+    """Use Windows extended paths for I/O, preserving normal paths in reports."""
+    value = str(path.absolute())
+    if os.name == "nt" and not value.startswith("\\\\?\\"):
+        if value.startswith("\\\\"):
+            value = "\\\\?\\UNC\\" + value[2:]
+        else:
+            value = "\\\\?\\" + value
+    return Path(value)
+
+
 def validate_note(note: Path, check_layout: bool = False) -> dict:
     note = note.expanduser().resolve()
     errors, warnings = [], []
     report = {"note": str(note), "valid": False, "errors": errors, "warnings": warnings,
               "scope": "结构与图片路径检查；不核实科学证据"}
     try:
-        text = note.read_text(encoding="utf-8-sig")
+        text = filesystem_path(note).read_text(encoding="utf-8-sig")
     except (OSError, UnicodeError) as exc:
         errors.append(f"无法读取 UTF-8 笔记：{exc}")
         return report
@@ -146,7 +158,7 @@ def validate_note(note: Path, check_layout: bool = False) -> dict:
             asset = (note.parent / relative.replace("\\", "/")).resolve()
             if not asset.is_relative_to(note.parent):
                 errors.append(f"图片指向论文目录之外：{target}")
-            elif not asset.is_file():
+            elif not filesystem_path(asset).is_file():
                 errors.append(f"图片不存在：{target}")
         except (OSError, ValueError) as exc:
             errors.append(f"图片路径无效：{target}（{exc}）")

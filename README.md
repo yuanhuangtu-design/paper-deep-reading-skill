@@ -21,6 +21,12 @@ How 的每条结论采用：
 
 完整约定见 [SKILL.md](skills/paper-deep-reading/SKILL.md)，笔记样式见 [精读模板](skills/paper-deep-reading/references/reading-template.md)。
 
+## v1.1：结论审读与证据反查
+
+交付前新增一轮 [结论审读](skills/paper-deep-reading/references/conclusion-review.md)：只读核心结论与小标题，检查能否看出对象、具体发现与支持范围；再从每条结论倒查结果、方法/对照、反证和不一致亚组。修正同步到开头、How 与 So what，回查状态合并到已有矩阵。
+
+配套 [阅读评估样例](evals/README.md) 包括 5 篇真实论文的 6 个案例和 2 个合成边界案例。输入与评阅依据分开保存，便于后续比较技能版本。参考改写由分析者拟定，尚不是用户确认的标准答案；自动化文件检查不为科学解释打分。样例检查的重点是能否讲清结论、是否忠于证据、是否如实说明材料范围。
+
 ## 安装到 Codex
 
 本仓库只包含一个 skill，实际安装目录是 `skills/paper-deep-reading/`。
@@ -62,6 +68,8 @@ python -m unittest discover -s tests -v
 
 **通过检查不代表科学内容正确。** 论文身份、数值、翻译、图像解读、引文定位与因果判断仍需对照原文。脚本不会联网、上传论文或修改笔记。
 
+v1.1 同时修复了 Windows 中长路径笔记与图片的读取问题；文件名本身仍需符合系统限制。
+
 ## 仓库结构
 
 ```text
@@ -71,12 +79,17 @@ skills/paper-deep-reading/
   references/reading-template.md
   references/evidence-guide.md
   references/article-types.md
+  references/conclusion-review.md
   scripts/validate_note.py
 tests/test_validate_note.py
+evals/README.md
+evals/cases.json
+evals/review-guide.md
+evals/reports/v1.1.0-self-review.md
 ```
 
 ## 来源与许可
 
-本版依据作者在精读实践中形成的四维约定重新编写，版本为 **1.0.0**。早期本机流程曾参考 [astraelia/research-learning-skills](https://github.com/astraelia/research-learning-skills) 的单篇阅读思路；本仓库不分发其技能文本、模板或脚本。
+本版依据作者在精读实践中形成的四维约定重新编写，版本为 **1.1.0**。早期本机流程曾参考 [astraelia/research-learning-skills](https://github.com/astraelia/research-learning-skills) 的单篇阅读思路；本仓库不分发其技能文本、模板或脚本。
 
 本仓库新编内容采用 [MIT License](LICENSE)。论文、摘要和图表的权利归各自权利人，不能因使用本 skill 就视为取得转载授权。仓库不包含个人文献笔记、论文文件或服务凭据。

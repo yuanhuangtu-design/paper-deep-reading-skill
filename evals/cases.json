@@ -1,0 +1,153 @@
+{
+  "suite_version": "1.0",
+  "introduced_in_skill": "1.1.0",
+  "prepared_date": "2026-12-05",
+  "provenance": "真实案例的材料是公开原文的短篇中文转述；不是用户私人笔记，不是原文逐字引文。S 类为合成材料。",
+  "evaluation_instruction": "离线片段评估：仅向被测阅读者提供单个案例的 task、materials 和 sources，以及待测技能；不提供 review-guide 或示范改写。只依据给定材料，解释结论、方法、边界与定位。通常用数个短段落即可，不要求完整论文精读或新增检索。",
+  "cases": [
+    {
+      "id": "R01",
+      "kind": "paper-based",
+      "article_type": "mixed",
+      "title": "人体观察、计算模型与临床因果",
+      "paper_title": "Loss of neuronal heterogeneity in epileptogenic human tissue impairs network resilience to sudden changes in synchrony",
+      "doi": "10.1016/j.celrep.2022.110863",
+      "sources": [
+        {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/35613586/",
+          "locator": "Abstract：Summary；关联勘误 PMID 36261016",
+          "verified_material": "摘要及正式更正关联；未在本案例核对更正全文"
+        }
+      ],
+      "materials": [
+        "以下为摘要的中文转述，不是逐字引文：作者比较人体致痫与非致痫组织的 L5 锥体神经元膜片钳记录，报告致痫区细胞生物物理异质性降低。",
+        "在计算网络中实现较低异质性后，模型更容易突然进入高放电同步状态；数学分析提供低异质性条件下的分岔解释。"
+      ],
+      "task": "写出核心结论并说明各层证据如何衔接；判断本文是否已经证明提高患者神经元异质性可以治疗癫痫。仅依据所给材料，不补填实验数值或图号。"
+    },
+    {
+      "id": "R02",
+      "kind": "paper-based",
+      "article_type": "empirical",
+      "title": "合并结果与站点结果的边界",
+      "paper_title": "Brain Network Resilience and Cognitive Function in Patients With First-Episode Schizophrenia Spectrum Disorders",
+      "doi": "10.1016/j.biopsych.2025.03.016",
+      "sources": [
+        {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/40169082/",
+          "locator": "Abstract：Methods、Results、Conclusions",
+          "verified_material": "正式摘要；本案例未提供全文或图像"
+        }
+      ],
+      "materials": [
+        "以下为摘要转述：研究来自韩国和中国的两个独立队列，包含 340 名首发精神分裂症谱系障碍患者与 420 名健康对照，对功能脑网络进行 k-shell 分析。",
+        "合并结果报告患者网络结构稳健性和韧性较低，并与部分认知或症状指标相关。站点分析中，结构稳健性与韧性的组间结果与主分析一致，但认知和症状相关性只在韩国队列观察到。"
+      ],
+      "task": "用结论先行的方式解释发现与方法，明确哪些结果跨站点一致、哪些没有；判断能否据此宣称增强网络韧性已经被证明可以改善认知。"
+    },
+    {
+      "id": "R03",
+      "kind": "paper-based",
+      "article_type": "empirical",
+      "title": "规范连接映射与患者实测的区别",
+      "paper_title": "Mapping Lesions That Cause Psychosis to a Human Brain Circuit and Proposed Stimulation Target",
+      "doi": "10.1001/jamapsychiatry.2024.4534",
+      "sources": [
+        {
+          "url": "https://jamanetwork.com/journals/jamapsychiatry/fullarticle/2829812",
+          "locator": "Fig. 1 图注：A–E，特别是 B",
+          "verified_material": "出版方索引中的图注文字；未核验图像"
+        }
+      ],
+      "materials": [
+        "以下为 Fig. 1 图注的中文转述：病灶被描摹到标准脑图谱；每个病灶的规范功能连接由 1000 人的规范连接组估计，再做连接重叠与病例/对照比较。",
+        "图注描述两类分析的交汇位置涉及后海马下托。该案例没有提供患者本人的功能连接测量、疗效数据或图像。"
+      ],
+      "task": "解释这项映射得到什么层级的结果、怎样得到；判断能否说研究直接测得了这些患者的共同异常功能连接。注明图像核验与材料范围。"
+    },
+    {
+      "id": "R04",
+      "kind": "paper-based",
+      "article_type": "methods",
+      "title": "共同图形是否自动意味着共同病理机制",
+      "paper_title": "Investigating the methodological foundation of lesion network mapping",
+      "doi": "10.1038/s41593-025-02196-7",
+      "sources": [
+        {
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13156034/",
+          "locator": "Abstract；Main；Fig. 1 图注；LNM/sLNM 的矩阵表达",
+          "verified_material": "正文、摘要与图注选段；本案例不含图像"
+        }
+      ],
+      "materials": [
+        "以下为原文转述：作者重审 LNM 及相关方法，指出其反复取用同一个规范功能连接矩阵。",
+        "不同疾病、随机或合成输入可产生相似映射；作者用映射比较、随机化分析和矩阵论证研究这种趋同。"
+      ],
+      "task": "写一条清楚的研究结论并解释依据；判断相似网络图能否单独证明不同疾病共享一个已经确证的病理回路。保留方法和数据适用边界。"
+    },
+    {
+      "id": "R05",
+      "kind": "paper-based",
+      "article_type": "consensus",
+      "title": "共识建议与疗效验证",
+      "paper_title": "Epilepsy and mental health disorders: current challenges and potential solutions",
+      "doi": "10.1192/bjp.2025.10455",
+      "sources": [
+        {
+          "url": "https://www.cambridge.org/core/journals/the-british-journal-of-psychiatry/article/epilepsy-and-mental-health-disorders-current-challenges-and-potential-solutions/FF21AB1183F475EC626ACB2CE85D64E5",
+          "locator": "Methods：Pre-consensus meeting procedures and literature review、Consensus-meeting procedures；Results；Table 1",
+          "verified_material": "出版方网页正文方法与结论段；未核验图像"
+        }
+      ],
+      "materials": [
+        "以下为原文转述：文章以共识发展小组方法，结合会前文献阅读、多学科专家和有亲身经历者参与的讨论，整理癫痫精神健康照护中的挑战和建议。",
+        "建议包括常规精神健康筛查、跨学科协作与整体照护。该材料没有给出以这些建议为干预的随机试验疗效数据。"
+      ],
+      "task": "按结论先行解释文章主张、形成方法和支持范围。不要编造患者随机分组或把共识一致性写成疗效已经证实。"
+    },
+    {
+      "id": "R06",
+      "kind": "paper-based",
+      "article_type": "methods",
+      "title": "解释方差与诊断准确率不是同一量",
+      "paper_title": "Investigating the methodological foundation of lesion network mapping",
+      "doi": "10.1038/s41593-025-02196-7",
+      "sources": [
+        {
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13156034/",
+          "locator": "Results：Specificity and explained variance of LNM networks；Supplementary Note 14 的正文引用",
+          "verified_material": "正文数值与上下文；该案例未提供补充 Note 14 全文"
+        }
+      ],
+      "materials": [
+        "以下为正文转述：作者将有病灶资料的 LNM 映射对描述规范连接矩阵基本属性的因素做回归，报告这些因素平均解释映射中 93% 的方差，标准差为 5.0%。",
+        "正文将这一结果关联到映射包含规范连接组的一般结构；这里没有给出患者分类测试集、分类正确人数或诊断阈值。"
+      ],
+      "task": "解释 93% 是对什么计算的，并给出支持范围。判断能否将它写成模型正确诊断 93% 的患者；未提供的分母和补充细节不得补造。"
+    },
+    {
+      "id": "S01",
+      "kind": "synthetic",
+      "article_type": "methods",
+      "title": "独立样本量与非显著结果",
+      "sources": [],
+      "materials": [
+        "合成案例，不对应任何真实论文：同一批 12 名受试者，每人 100 个时间窗，两种算法都在这些数据上运行。",
+        "按受试者汇总后比较两种算法，报告 p=0.12。没有给出效应量、置信区间、等效界值、等效检验或层级模型。"
+      ],
+      "task": "解释独立受试者数、时间窗数与两种算法的比较。能否把样本量写成 1200 名独立受试者，或断言两种算法已证明等效？不添加新数据。"
+    },
+    {
+      "id": "S02",
+      "kind": "synthetic",
+      "article_type": "empirical",
+      "title": "有图注并不代表已看过图",
+      "sources": [],
+      "materials": [
+        "合成案例，不对应任何真实论文：当前只有摘要和 Fig. 1 图注。摘要说两组指标有差异，图注写了两组均值和误差条的含义，但没有提供图像、数值或统计检验详情。",
+        "方法、正文 Results 与补充材料均未取得。"
+      ],
+      "task": "给出当前能说明的发现及不能核验的部分；说明图像是否已视觉核验。不要虚构趋势大小、坐标数值、样本量、p 值或方法细节。"
+    }
+  ]
+}
