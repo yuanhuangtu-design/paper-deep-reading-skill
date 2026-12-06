@@ -131,8 +131,12 @@ def validate_note(note: Path, check_layout: bool = False) -> dict:
         if [p[1] for p in positions] != sorted(p[1] for p in positions):
             errors.append("顺序应为核心结论、What、Why、How、So what")
         how = prose[positions[3][2]:positions[4][1]]
-        if not re.search(r"^###[ \t]+结论\s*\d+[：:]\s*\S", how, re.M):
-            errors.append("How 缺少“### 结论 1：具体发现”条目")
+        # Results grouping and conclusion-led legacy notes are both supported.
+        # Their factual findings and table completeness need source review.
+        has_conclusion = re.search(r"^#{3,6}[ \t]+结论\s*\d+[：:]\s*\S", how, re.M)
+        has_result = re.search(r"^#{3,6}[ \t]+(?:Result|结果)\s*\d+(?:[｜|：:]|[ \t]+)\s*\S", how, re.M | re.I)
+        if not (has_conclusion or has_result):
+            errors.append("How 缺少 Results 分组或结论条目")
     for label in ("证据索引", "阅读覆盖"):
         if not any(title.startswith(label) for title, _, _ in headings):
             errors.append(f"缺少 {label} 二级标题")

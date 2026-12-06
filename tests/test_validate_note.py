@@ -102,6 +102,28 @@ class NoteChecks(unittest.TestCase):
         duplicate = NOTE.replace('article_type: "methods"', 'article_type: "methods"\narticle_type: "empirical"')
         self.assertFalse(self.run_note(duplicate)["valid"])
 
+    def test_results_grouping_preserves_one_result_with_several_figures(self):
+        grouped = '''## How｜结论与方法
+### 总｜Results–Figure 总表
+| Results | Figure | 目的 | 方法 | 结果 |
+|---|---|---|---|---|
+| 1 Sample | Table 1 | 界定样本 | 合成描述 | 只有示例数据 |
+| 2 Evaluation | Fig.1、Fig.2 | 检查文件 | 合成评估 | 两图属于同一结果组 |
+### 分｜原文 Results
+#### Result 1｜Sample
+**结论：** 本例只有合成材料。
+#### Result 2｜Evaluation
+**结论：** 一个结果组可包含两张示意图。
+##### Figure 1
+图号仅作分组演示，没有图片嵌入。
+##### Figure 2
+沿用同一结果组。
+'''
+        start = NOTE.index('## How｜')
+        end = NOTE.index('## So what｜')
+        result = self.run_note(NOTE[:start] + grouped + NOTE[end:])
+        self.assertTrue(result['valid'], result['errors'])
+
     def test_coverage_must_be_explicit_and_abstract_only_warns(self):
         invalid = NOTE.replace('source_coverage: "partial-text"', 'source_coverage: "unknown"')
         self.assertFalse(self.run_note(invalid)["valid"])

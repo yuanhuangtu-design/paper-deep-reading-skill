@@ -21,6 +21,12 @@ How 的每条结论采用：
 
 完整约定见 [SKILL.md](skills/paper-deep-reading/SKILL.md)，笔记样式见 [精读模板](skills/paper-deep-reading/references/reading-template.md)。
 
+## v1.1.1：补齐 How 的 Results 总—分结构
+
+**总：** 在逐图精读前，用一张表整合原文 Results 各级标题、对应 Figure/Panel、实验目的、研究方法和核心结果。**分：** 沿用同一 Results 顺序与分组，再讲各图、各 Panel。每组开头仍先说清结论，再解释方法与证据。
+
+一个 Result 可对应多张图；方法图与讨论推论保留各自位置。综述没有原创 Results 时使用作者真实章节，保留“总表—按章节分述”的关系。此次修正同时保留旧笔记的结论式标题兼容性；脚本接受分组标题不表示已验证表格完整或科学内容正确。
+
 ## v1.1：结论审读与证据反查
 
 交付前新增一轮 [结论审读](skills/paper-deep-reading/references/conclusion-review.md)：只读核心结论与小标题，检查能否看出对象、具体发现与支持范围；再从每条结论倒查结果、方法/对照、反证和不一致亚组。修正同步到开头、How 与 So what，回查状态合并到已有矩阵。
@@ -90,6 +96,6 @@ evals/reports/v1.1.0-self-review.md
 
 ## 来源与许可
 
-本版依据作者在精读实践中形成的四维约定重新编写，版本为 **1.1.0**。早期本机流程曾参考 [astraelia/research-learning-skills](https://github.com/astraelia/research-learning-skills) 的单篇阅读思路；本仓库不分发其技能文本、模板或脚本。
+本版依据作者在精读实践中形成的四维约定重新编写，版本为 **1.1.1**。早期本机流程曾参考 [astraelia/research-learning-skills](https://github.com/astraelia/research-learning-skills) 的单篇阅读思路；本仓库不分发其技能文本、模板或脚本。
 
 本仓库新编内容采用 [MIT License](LICENSE)。论文、摘要和图表的权利归各自权利人，不能因使用本 skill 就视为取得转载授权。仓库不包含个人文献笔记、论文文件或服务凭据。
